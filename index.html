@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="chapter" data-font-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>항공보안경호학부 강의 홈페이지 | 경운대학교 조용훈 교수</title>
+  <meta name="description" content="경운대학교 항공보안경호학부 교과목 강의, 주차별 강의자료, 연구실적, 자료실 및 학습확인 퀴즈 포털" />
+
+  <!-- Korean-optimized modern sans-serif (supports 300 Light to 700 Bold) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (from DESIGN.md)
+       ========================================================================== */
+    :root {
+      /* Brand & Accent */
+      --primary: #0070d1;
+      --primary-pressed: #0064b7;
+      --primary-active: #004d8d;
+      --on-primary: #ffffff;
+      --link-light: #0064b7;
+      --link-dark: #53b1ff;
+      --commerce: #d53b00;
+      --commerce-pressed: #aa2f00;
+      --on-commerce: #ffffff;
+      --warning: #c81b3a;
+
+      /* Light Surface & Ink */
+      --canvas-light: #ffffff;
+      --surface-soft: #f3f3f3;
+      --surface-card: #f5f7fa;
+      --surface-filter: rgba(245, 247, 250, 0.55);
+      --hairline-light: #e6e8ec;
+      --hairline-soft: #f3f3f3;
+      --ink: #000000;
+      --ink-deep: #121314;
+      --ink-elevated: #181818;
+      --body-light: rgba(0, 0, 0, 0.68);
+      --mute-light: #6b6b6b;
+      --ash-light: #cccccc;
+
+      /* Dark Surface & Ink */
+      --canvas-dark: #000000;
+      --surface-dark-elevated: #121314;
+      --surface-dark-card: #181818;
+      --hairline-dark: rgba(229, 229, 229, 0.2);
+      --on-dark: #ffffff;
+      --body-dark: rgba(255, 255, 255, 0.72);
+      --on-dark-mute: #cccccc;
+      --mute-dark: rgba(229, 229, 229, 0.58);
+      --ash-dark: rgba(229, 229, 229, 0.2);
+
+      /* Light Band Semantic Mapping (Default Chapter Mode) */
+      --band-light-bg: var(--canvas-light);
+      --band-light-ink: var(--ink);
+      --band-light-body: var(--body-light);
+      --band-light-mute: var(--mute-light);
+      --band-light-card: var(--surface-card);
+      --band-light-card-alt: var(--canvas-light);
+      --band-light-hairline: var(--hairline-light);
+      --band-light-link: var(--link-light);
+      --band-light-input-bg: var(--canvas-light);
+      --band-light-filter-bg: var(--surface-soft);
+      --band-light-filter-active-bg: var(--primary);
+      --band-light-filter-active-ink: var(--on-primary);
+
+      /* Dark Band Semantic Mapping */
+      --band-dark-bg: var(--canvas-dark);
+      --band-dark-elevated: var(--surface-dark-elevated);
+      --band-dark-card: var(--surface-dark-card);
+      --band-dark-ink: var(--on-dark);
+      --band-dark-body: var(--body-dark);
+      --band-dark-mute: var(--mute-dark);
+      --band-dark-hairline: var(--hairline-dark);
+      --band-dark-link: var(--link-dark);
+
+      /* Typography */
+      --font-sans: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      --font-scale: 1;
+
+      /* Radii */
+      --radius-none: 0px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      /* Spacing */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+      --space-section: 96px;
+
+      /* Layout */
+      --max-width: 1280px;
+      --gutter: 24px;
+      --active-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Full Dark Mode Override (Light bands convert to elevated dark surfaces) */
+    [data-theme="dark"] {
+      --band-light-bg: #121314;
+      --band-light-ink: #ffffff;
+      --band-light-body: rgba(255, 255, 255, 0.72);
+      --band-light-mute: rgba(229, 229, 229, 0.58);
+      --band-light-card: #181818;
+      --band-light-card-alt: #1f2024;
+      --band-light-hairline: rgba(229, 229, 229, 0.2);
+      --band-light-link: #53b1ff;
+      --band-light-input-bg: #181818;
+      --band-light-filter-bg: rgba(255, 255, 255, 0.08);
+      --band-light-filter-active-bg: #0070d1;
+      --band-light-filter-active-ink: #ffffff;
+    }
+
+    /* 3-Step Font Size Accessibility Scale */
+    [data-font-scale="1"] { --font-scale: 1; }
+    [data-font-scale="1.12"] { --font-scale: 1.12; }
+    [data-font-scale="1.25"] { --font-scale: 1.25; }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.1px;
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Typography Utility Classes (Exact DESIGN.md Scale) */
+    .t-display-xl {
+      font-size: calc(54px * var(--font-scale));
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: -0.1px;
+    }
+    .t-display-lg {
+      font-size: calc(44px * var(--font-scale));
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: 0.1px;
+    }
+    .t-display-md {
+      font-size: calc(35px * var(--font-scale));
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    .t-heading-xl {
+      font-size: calc(28px * var(--font-scale));
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: 0.1px;
+    }
+    .t-heading-lg {
+      font-size: calc(22px * var(--font-scale));
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: 0.1px;
+    }
+    .t-heading-md {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    .t-body-md {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.1px;
+    }
+    .t-body-strong {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+    }
+    .t-body-sm {
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .t-caption-md {
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .t-caption-sm {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & BAND SYSTEM (Full-Bleed Chapters)
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .band {
+      width: 100%;
+      border-radius: var(--radius-none);
+      padding-top: var(--space-section);
+      padding-bottom: var(--space-section);
+      scroll-margin-top: 96px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .band-dark {
+      background-color: var(--band-dark-bg);
+      color: var(--band-dark-ink);
+    }
+
+    .band-dark-hero {
+      background: linear-gradient(180deg, var(--surface-dark-elevated) 0%, var(--canvas-dark) 100%);
+      color: var(--band-dark-ink);
+    }
+
+    .band-light {
+      background-color: var(--band-light-bg);
+      color: var(--band-light-ink);
+    }
+
+    .band-blue {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-xxl);
+      max-width: 760px;
+    }
+
+    .section-header p {
+      margin-top: var(--space-md);
+    }
+
+    .band-dark .text-body { color: var(--band-dark-body); }
+    .band-dark .text-mute { color: var(--band-dark-mute); }
+    .band-light .text-body { color: var(--band-light-body); }
+    .band-light .text-mute { color: var(--band-light-mute); }
+
+    /* ==========================================================================
+       4. NAVIGATION (Primary Nav + Sub Nav + Mobile Drawer)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: var(--canvas-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .primary-nav {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-dark);
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: calc(17px * var(--font-scale));
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: var(--on-dark-mute);
+      border-radius: var(--radius-full);
+      transition: color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--on-dark);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--hairline-dark);
+      background-color: transparent;
+      color: var(--on-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      background-color: rgba(255, 255, 255, 0.16);
+      box-shadow: var(--active-shadow);
+    }
+
+    .hamburger-btn {
+      display: none;
+    }
+
+    /* Sub-nav Notice Strip */
+    .sub-nav {
+      background-color: var(--surface-dark-elevated);
+      border-top: 1px solid var(--hairline-dark);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sub-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: 6px;
+      padding-bottom: 6px;
+      font-size: calc(14px * var(--font-scale));
+      color: var(--on-dark-mute);
+    }
+
+    .sub-nav-notice {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .sub-nav-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mini-progress-track {
+      width: 96px;
+      height: 6px;
+      background-color: var(--ash-dark);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background-color: var(--canvas-dark);
+      color: var(--on-dark);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-lg);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .mobile-drawer-links {
+      list-style: none;
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mobile-drawer-links a {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 var(--space-md);
+      font-size: calc(22px * var(--font-scale));
+      font-weight: 300;
+      border-radius: var(--radius-md);
+    }
+
+    .mobile-drawer-links a:active {
+      background-color: var(--surface-dark-card);
+    }
+
+    /* ==========================================================================
+       5. COMPONENTS (Buttons, Badges, Filter Pills, Cards, Inputs)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 48px;
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.45px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 20px;
+      font-size: calc(14px * var(--font-scale));
+      letter-spacing: 0.324px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background-color: var(--primary-pressed); }
+    .btn-primary:active {
+      background-color: var(--primary-active);
+      box-shadow: var(--active-shadow);
+    }
+
+    .btn-commerce {
+      background-color: var(--commerce);
+      color: var(--on-commerce);
+    }
+    .btn-commerce:hover { background-color: var(--commerce-pressed); }
+    .btn-commerce:active {
+      background-color: var(--commerce-pressed);
+      box-shadow: var(--active-shadow);
+    }
+
+    .btn-secondary-dark {
+      background-color: transparent;
+      color: var(--on-dark);
+      border-color: var(--hairline-dark);
+    }
+    .btn-secondary-dark:active {
+      background-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--active-shadow);
+    }
+
+    .btn-secondary-light {
+      background-color: transparent;
+      color: var(--band-light-ink);
+      border-color: var(--band-light-hairline);
+    }
+    .btn-secondary-light:active {
+      background-color: rgba(0, 112, 209, 0.08);
+      box-shadow: var(--active-shadow);
+    }
+
+    .badge-info {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--hairline-dark);
+      color: var(--on-dark-mute);
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge-outline-light {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--band-light-hairline);
+      color: var(--band-light-mute);
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.324px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .band-dark .filter-pill {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--on-dark-mute);
+    }
+    .band-dark .filter-pill.active {
+      background-color: var(--canvas-light);
+      color: var(--ink);
+    }
+
+    .band-light .filter-pill {
+      background-color: var(--band-light-filter-bg);
+      color: var(--band-light-ink);
+    }
+    .band-light .filter-pill.active {
+      background-color: var(--band-light-filter-active-bg);
+      color: var(--band-light-filter-active-ink);
+    }
+
+    /* Inputs */
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--band-light-hairline);
+      background-color: var(--band-light-input-bg);
+      color: var(--band-light-ink);
+      font-size: calc(18px * var(--font-scale));
+      outline: none;
+    }
+
+    .text-input:focus {
+      border: 2px solid var(--primary);
+      padding: 11px 15px;
+    }
+
+    textarea.text-input {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .support-search-wrap {
+      position: relative;
+      max-width: 720px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .support-search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--band-light-mute);
+      pointer-events: none;
+    }
+
+    .support-search-bar {
+      width: 100%;
+      height: 56px;
+      padding: 12px 24px 12px 54px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--band-light-hairline);
+      background-color: var(--band-light-input-bg);
+      color: var(--band-light-ink);
+      font-size: calc(18px * var(--font-scale));
+      outline: none;
+    }
+
+    .support-search-bar:focus {
+      border: 2px solid var(--primary);
+    }
+
+    /* ==========================================================================
+       6. SECTION-SPECIFIC LAYOUTS
+       ========================================================================== */
+    /* HERO */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xxl);
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .hero-copy p {
+      margin-top: var(--space-lg);
+      color: var(--band-dark-body);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-xxl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .hero-stat-num {
+      font-size: calc(28px * var(--font-scale));
+      font-weight: 300;
+      color: var(--on-dark);
+    }
+
+    .hero-visual {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--surface-dark-elevated);
+      border: 1px solid var(--hairline-dark);
+    }
+
+    /* PROFESSOR */
+    .prof-grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: var(--space-xxl);
+      align-items: start;
+    }
+
+    .prof-card {
+      background-color: var(--band-light-card);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      border: 1px solid var(--band-light-hairline);
+    }
+
+    .prof-avatar-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--surface-dark-elevated);
+      margin-bottom: var(--space-lg);
+    }
+
+    .prof-info-list {
+      list-style: none;
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .prof-info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--band-light-hairline);
+    }
+
+    .prof-info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .prof-detail-blocks {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .philosophy-quote {
+      padding: var(--space-xl);
+      background-color: var(--band-light-card);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary);
+    }
+
+    .timeline-list {
+      list-style: none;
+      border-top: 1px solid var(--band-light-hairline);
+    }
+
+    .timeline-list li {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--band-light-hairline);
+    }
+
+    /* COURSES (Game Tile 4-up / 3-up / 2-up Rail) */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .game-tile {
+      background-color: var(--surface-dark-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline-dark);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .game-tile:active {
+      box-shadow: var(--active-shadow);
+    }
+
+    .game-tile:hover {
+      border-color: var(--primary);
+    }
+
+    .game-tile-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-color: var(--surface-dark-elevated);
+      overflow: hidden;
+    }
+
+    .game-tile-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+    }
+
+    .game-tile-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: var(--space-sm);
+    }
+
+    .game-tile-footer {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--hairline-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--link-dark);
+    }
+
+    /* WEEKLY LECTURES */
+    .progress-banner {
+      background-color: var(--band-light-card);
+      border: 1px solid var(--band-light-hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-large {
+      flex: 1;
+      min-width: 220px;
+      height: 10px;
+      background-color: var(--band-light-hairline);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-large-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .week-card {
+      background-color: var(--band-light-card);
+      border: 1px solid var(--band-light-hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .week-card.completed {
+      border-color: var(--primary);
+    }
+
+    .week-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .week-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 600;
+      color: var(--band-light-mute);
+    }
+
+    .week-check-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .week-actions {
+      margin-top: auto;
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* RESEARCH */
+    .research-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .research-card {
+      background-color: var(--surface-dark-card);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+    }
+
+    .research-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .research-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .research-abstract {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--hairline-dark);
+      color: var(--band-dark-body);
+      display: none;
+    }
+
+    .research-abstract.open {
+      display: block;
+    }
+
+    /* RESOURCES (Support Row Style) */
+    .support-list {
+      border-top: 1px solid var(--band-light-hairline);
+    }
+
+    .support-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--band-light-hairline);
+    }
+
+    .support-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .support-row-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .support-row-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    /* QUIZ */
+    .quiz-shell {
+      background-color: var(--surface-dark-card);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--hairline-dark);
+      margin-bottom: var(--space-xl);
+    }
+
+    .quiz-item {
+      padding: var(--space-lg);
+      background-color: var(--surface-dark-elevated);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .quiz-option {
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline-dark);
+      background-color: var(--surface-dark-card);
+      color: var(--on-dark);
+      font-size: calc(16px * var(--font-scale));
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background-color: rgba(0, 112, 209, 0.22);
+    }
+
+    .quiz-option.correct {
+      border-color: #2ecc71;
+      background-color: rgba(46, 204, 113, 0.18);
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--warning);
+      background-color: rgba(200, 27, 58, 0.2);
+    }
+
+    .quiz-explanation {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--primary);
+      display: none;
+    }
+
+    .quiz-explanation.show {
+      display: block;
+    }
+
+    .quiz-result-box {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-dark-elevated);
+      border: 1px solid var(--primary);
+      display: none;
+    }
+
+    .quiz-result-box.show {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: var(--space-xxl);
+      align-items: start;
+    }
+
+    .contact-card {
+      background-color: var(--band-light-card);
+      border: 1px solid var(--band-light-hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+    }
+
+    .contact-row {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--band-light-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    .form-error {
+      color: var(--warning);
+      font-size: calc(14px * var(--font-scale));
+      margin-top: var(--space-xs);
+      display: none;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    /* FOOTER (Brand Blue Full-Bleed) */
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding-top: var(--space-xxl);
+      padding-bottom: var(--space-xxl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      margin-top: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* MODAL & TOAST */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background-color: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--surface-dark-elevated);
+      color: var(--on-dark);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--hairline-dark);
+      margin-bottom: var(--space-lg);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 4000;
+      background-color: var(--surface-dark-card);
+      color: var(--on-dark);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-full);
+      padding: 12px 24px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE BREAKPOINTS (1024 / 768 / 480 / 320)
+       ========================================================================== */
+    @media (min-width: 1920px) {
+      :root { --gutter: 48px; }
+    }
+
+    @media (max-width: 1024px) {
+      .course-grid { grid-template-columns: repeat(3, 1fr); }
+      .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .prof-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hamburger-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --space-section: 64px; }
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+      .quiz-options { grid-template-columns: 1fr; }
+      .t-display-xl { font-size: calc(40px * var(--font-scale)); }
+      .t-display-lg { font-size: calc(34px * var(--font-scale)); }
+      .support-row { flex-direction: column; align-items: flex-start; }
+      .timeline-list li { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --space-section: 48px; --gutter: 16px; }
+      .course-grid { grid-template-columns: 1fr; }
+      .week-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .t-display-xl { font-size: calc(32px * var(--font-scale)); }
+      .t-display-lg { font-size: calc(28px * var(--font-scale)); }
+      .t-display-md { font-size: calc(24px * var(--font-scale)); }
+      .quiz-shell { padding: var(--space-lg); }
+      .sub-nav-progress { display: none; }
+    }
+
+    @media (max-width: 360px) {
+      :root { --space-section: 32px; }
+      .t-display-xl { font-size: calc(28px * var(--font-scale)); }
+      .brand-title { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER: PRIMARY NAV + SUB NAV
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container primary-nav">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="icon-btn hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#top" class="brand-lockup">
+          <!-- Custom Minimal Shield Emblem (Non-branded) -->
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 3L31 8.5V17.5C31 25.2 25.5 31.1 18 33.5C10.5 31.1 5 25.2 5 17.5V8.5L18 3Z" fill="#0070d1"/>
+            <path d="M18 9L25 12V17.2C25 21.6 22 25.1 18 26.6C14 25.1 11 21.6 11 17.2V12L18 9Z" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="18" cy="17.5" r="2.6" fill="#ffffff"/>
+          </svg>
+          <span class="brand-title">항공보안경호학부 강의실</span>
+        </a>
+      </div>
+
+      <nav aria-label="주요 메뉴">
+        <ul class="nav-links">
+          <li><a href="#professor">교수자소개</a></li>
+          <li><a href="#courses">교과목 소개</a></li>
+          <li><a href="#lectures">주차별 강의자료</a></li>
+          <li><a href="#research">연구실적</a></li>
+          <li><a href="#resources">자료실</a></li>
+          <li><a href="#quiz">학습확인 퀴즈</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="icon-btn" id="fontScaleBtn" title="글자 크기 조절 (기본 / 크게 / 아주 크게)" aria-label="글자 크기 조절">
+          <span id="fontScaleLabel">A</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="다크모드 전환" aria-label="다크모드 전환">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-nav: Notice + Live Progress -->
+    <div class="sub-nav">
+      <div class="container sub-nav-inner">
+        <div class="sub-nav-notice">
+          <span class="badge-info">학사 공지</span>
+          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            2026학년도 교과목 주차별 강의안 업데이트 완료 · 학습확인 퀴즈로 핵심 개념을 점검하세요.
+          </span>
+        </div>
+        <div class="sub-nav-progress">
+          <span>내 학습 진도 <strong id="navProgressText">0%</strong></span>
+          <div class="mini-progress-track">
+            <div class="mini-progress-fill" id="navProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴">
+    <div class="mobile-drawer-header">
+      <span class="t-heading-md">항공보안경호학부 강의실</span>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <ul class="mobile-drawer-links">
+      <li><a href="#professor" class="drawer-link">교수자소개</a></li>
+      <li><a href="#courses" class="drawer-link">교과목 소개</a></li>
+      <li><a href="#lectures" class="drawer-link">주차별 강의자료</a></li>
+      <li><a href="#research" class="drawer-link">연구실적</a></li>
+      <li><a href="#resources" class="drawer-link">자료실</a></li>
+      <li><a href="#quiz" class="drawer-link">학습확인 퀴즈</a></li>
+      <li><a href="#contact" class="drawer-link">연락처</a></li>
+    </ul>
+  </aside>
+
+  <main id="top">
+    <!-- ====================================================================
+         CHAPTER 1: HERO BAND (DARK CANVAS)
+         ==================================================================== -->
+    <section class="band band-dark band-dark-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <span class="badge-info">경운대학교 항공보안경호학부</span>
+            <span class="badge-outline-dark">이론 · 실무 · 전술 통합 포털</span>
+          </div>
+          <h1 class="t-display-xl">과학적 경호와<br />항공보안의 표준을<br />설계하다</h1>
+          <p class="t-body-md">
+            경호학, 민간경비론, 무술 실기부터 항공보안 검색까지. 현장 중심의 법제 분석, 전술적 안전거리 모델, 주차별 강의안과 자가진단 퀴즈를 한곳에서 학습할 수 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#lectures" class="btn btn-primary">주차별 강의자료 보기</a>
+            <a href="#quiz" class="btn btn-secondary-dark">학습확인 퀴즈 풀기</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num">4과목</div>
+              <div class="t-caption-md text-mute">핵심 전공 교과목</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">15주차</div>
+              <div class="t-caption-md text-mute">체계적 강의 로드맵</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">100%</div>
+              <div class="t-caption-md text-mute">모바일·다크모드 지원</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Tactical Visual (Inline SVG - Crisp & Zero Broken Links) -->
+        <div class="hero-visual" aria-label="3중 경호 및 항공보안 전술 그래픽">
+          <svg viewBox="0 0 680 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="460" fill="#121314"/>
+            <!-- Subtle Grid -->
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+              <line x1="0" y1="92" x2="680" y2="92"/>
+              <line x1="0" y1="184" x2="680" y2="184"/>
+              <line x1="0" y1="276" x2="680" y2="276"/>
+              <line x1="0" y1="368" x2="680" y2="368"/>
+              <line x1="136" y1="0" x2="136" y2="460"/>
+              <line x1="272" y1="0" x2="272" y2="460"/>
+              <line x1="408" y1="0" x2="408" y2="460"/>
+              <line x1="544" y1="0" x2="544" y2="460"/>
+            </g>
+            <!-- 3-Layer Concentric Protection Rings (3중 경호) -->
+            <circle cx="340" cy="230" r="175" stroke="rgba(0,112,209,0.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <circle cx="340" cy="230" r="120" stroke="#0070d1" stroke-width="2"/>
+            <circle cx="340" cy="230" r="64" fill="rgba(0,112,209,0.16)" stroke="#53b1ff" stroke-width="2"/>
+            <!-- Crosshair -->
+            <line x1="340" y1="35" x2="340" y2="425" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <line x1="120" y1="230" x2="560" y2="230" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <!-- VIP Center -->
+            <circle cx="340" cy="230" r="14" fill="#0070d1"/>
+            <circle cx="340" cy="230" r="5" fill="#ffffff"/>
+            <!-- 4-Point Formation Nodes -->
+            <circle cx="340" cy="166" r="7" fill="#ffffff"/>
+            <circle cx="404" cy="230" r="7" fill="#ffffff"/>
+            <circle cx="340" cy="294" r="7" fill="#ffffff"/>
+            <circle cx="276" cy="230" r="7" fill="#ffffff"/>
+            <!-- Outer Perimeter Sensor Nodes -->
+            <circle cx="464" cy="140" r="6" fill="#d53b00"/>
+            <circle cx="216" cy="320" r="6" fill="#53b1ff"/>
+            <circle cx="485" cy="310" r="6" fill="#53b1ff"/>
+            <!-- Annotations -->
+            <rect x="28" y="28" width="196" height="34" rx="17" fill="#181818" stroke="rgba(229,229,229,0.2)"/>
+            <text x="46" y="50" fill="#ffffff" font-size="13" font-weight="600" font-family="Pretendard, sans-serif">3-RING PERIMETER MODEL</text>
+
+            <rect x="440" y="388" width="212" height="44" rx="8" fill="#181818" stroke="rgba(229,229,229,0.2)"/>
+            <text x="456" y="408" fill="#53b1ff" font-size="12" font-weight="600" font-family="Pretendard, sans-serif">SAFETY DISTANCE</text>
+            <text x="456" y="424" fill="#ffffff" font-size="13" font-family="Pretendard, sans-serif">2.14m Reaction &amp; 360° Guard</text>
+
+            <text x="352" y="102" fill="rgba(255,255,255,0.65)" font-size="12" font-family="Pretendard, sans-serif">외곽선 (3선)</text>
+            <text x="352" y="156" fill="#53b1ff" font-size="12" font-family="Pretendard, sans-serif">내곽선 (2선)</text>
+            <text x="356" y="224" fill="#ffffff" font-size="12" font-weight="600" font-family="Pretendard, sans-serif">근접 (1선)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: PROFESSOR PROFILE (LIGHT CANVAS)
+         ==================================================================== -->
+    <section id="professor" class="band band-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">PROFESSOR</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">교수자 소개</h2>
+          <p class="t-body-md text-body">현장 실무와 학문적 이론을 연결하여 실질적인 안전·보안 전문가를 양성합니다.</p>
+        </div>
+
+        <div class="prof-grid">
+          <!-- Left Profile Card -->
+          <div class="prof-card">
+            <div class="prof-avatar-box">
+              <!-- Replace this SVG with <img src="profile.jpg" alt="조용훈 교수"> if desired -->
+              <svg viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="360" height="270" fill="#121314"/>
+                <circle cx="180" cy="105" r="44" fill="#1f2024" stroke="#0070d1" stroke-width="2"/>
+                <path d="M104 240C104 196 138 166 180 166C222 166 256 196 256 240" fill="#1f2024" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                <rect x="20" y="20" width="108" height="28" rx="14" fill="#0070d1"/>
+                <text x="36" y="39" fill="#ffffff" font-size="12" font-weight="700" font-family="Pretendard, sans-serif">Ph.D. 경호학</text>
+              </svg>
+            </div>
+            <h3 class="t-heading-xl">조용훈 교수</h3>
+            <p class="t-body-sm text-mute" style="margin-top:4px;">경운대학교 항공보안경호학부</p>
+            <ul class="prof-info-list t-body-sm">
+              <li>
+                <span class="text-mute">학위</span>
+                <strong>박사 (Ph.D.)</strong>
+              </li>
+              <li>
+                <span class="text-mute">전공 분야</span>
+                <strong>경호학 · 민간경비 · 항공보안</strong>
+              </li>
+              <li>
+                <span class="text-mute">담당 교과</span>
+                <strong>경호학, 민간경비론, 무술1·2</strong>
+              </li>
+              <li>
+                <span class="text-mute">소속 기관</span>
+                <strong>부설 항공보안교육원 교육위원</strong>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Philosophy & Career -->
+          <div class="prof-detail-blocks">
+            <div class="philosophy-quote">
+              <div class="t-caption-md text-mute" style="margin-bottom:8px;">교육 철학</div>
+              <p class="t-heading-lg">
+                “안전은 우연이 아니라 과학적 설계와 반복된 훈련의 결과입니다. 법령에 대한 정확한 이해와 현장 중심의 전술적 판단력을 겸비한 보안 인재를 길러냅니다.”
+              </p>
+            </div>
+
+            <div>
+              <h3 class="t-heading-xl" style="margin-bottom:16px;">주요 경력 및 활동</h3>
+              <ul class="timeline-list t-body-sm">
+                <li>
+                  <strong style="color:var(--primary);">현재</strong>
+                  <span>경운대학교 항공보안경호학부 교수 · 학술연구과제 연구책임자</span>
+                </li>
+                <li>
+                  <strong style="color:var(--primary);">교육 프로그램</strong>
+                  <span>국토교통부 지정 경운대학교 항공보안교육원 X-ray CBT 판독 수준향상 교육 설계 및 강의 (우정사업본부, 시큐텍 등)</span>
+                </li>
+                <li>
+                  <strong style="color:var(--primary);">학회 활동</strong>
+                  <span>한국경호경비학회, 국제인문사회연구학회 등 국내외 학술지 논문 발표 및 심사</span>
+                </li>
+                <li>
+                  <strong style="color:var(--primary);">전공 특화</strong>
+                  <span>스마트 경호·경비 전문가 양성과정 운영 (경비지도사 · 신변보호사 자격 연계) 및 생성형 AI 활용 대학교육 혁신</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: COURSES (DARK CANVAS · GAME TILE 4-UP RAIL)
+         ==================================================================== -->
+    <section id="courses" class="band band-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">CURRICULUM</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">교과목 소개</h2>
+          <p class="t-body-md text-body">이론과 실기, 현장 법제를 균형 있게 다루는 핵심 전공 교과목입니다. 카드를 클릭하면 상세 강의계획을 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="filter-bar" id="courseFilterBar" role="tablist" aria-label="교과목 필터">
+          <button class="filter-pill active" data-filter="all">전체 교과목</button>
+          <button class="filter-pill" data-filter="required">전공필수</button>
+          <button class="filter-pill" data-filter="elective">전공선택</button>
+          <button class="filter-pill" data-filter="practical">실기·실습</button>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 4: WEEKLY LECTURE MATERIALS (LIGHT CANVAS)
+         ==================================================================== -->
+    <section id="lectures" class="band band-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">WEEKLY SYLLABUS</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">주차별 강의자료</h2>
+          <p class="t-body-md text-body">과목별 1~15주차 핵심 강의안과 학습 요약을 열람하고, 수강 완료 체크로 나만의 학습 진도를 관리하세요.</p>
+        </div>
+
+        <!-- Personal Learning Progress Dashboard -->
+        <div class="progress-banner">
+          <div>
+            <div class="t-heading-md">나의 주차별 학습 진도율</div>
+            <div class="t-caption-md text-mute" id="progressDetailText">총 0 / 0주차 학습 완료 (브라우저 자동 저장)</div>
+          </div>
+          <div class="progress-bar-large">
+            <div class="progress-bar-large-fill" id="mainProgressFill"></div>
+          </div>
+          <strong class="t-heading-xl" id="mainProgressPercent" style="color:var(--primary);">0%</strong>
+        </div>
+
+        <div class="filter-bar" id="lectureFilterBar" role="tablist" aria-label="과목 선택">
+          <button class="filter-pill active" data-subject="경호학">경호학</button>
+          <button class="filter-pill" data-subject="민간경비론">민간경비론</button>
+          <button class="filter-pill" data-subject="무술1·2">무술1·2</button>
+        </div>
+
+        <div class="week-grid" id="weekGrid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 5: RESEARCH ACHIEVEMENTS (DARK CANVAS)
+         ==================================================================== -->
+    <section id="research" class="band band-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">RESEARCH &amp; PUBLICATIONS</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">연구실적</h2>
+          <p class="t-body-md text-body">경호원칙의 실증적 평가, 민간경비 법제 개선, 다중운집 안전관리 및 항공보안 분야 주요 연구 성과입니다.</p>
+        </div>
+
+        <div class="filter-bar" id="researchFilterBar" role="tablist" aria-label="연구실적 분류">
+          <button class="filter-pill active" data-category="all">전체</button>
+          <button class="filter-pill" data-category="journal">학술지 논문</button>
+          <button class="filter-pill" data-category="project">연구과제</button>
+          <button class="filter-pill" data-category="lecture">특강·교육</button>
+        </div>
+
+        <div class="research-list" id="researchList">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 6: RESOURCE CENTER (LIGHT CANVAS · SUPPORT SEARCH & ROWS)
+         ==================================================================== -->
+    <section id="resources" class="band band-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">ARCHIVE</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">자료실</h2>
+          <p class="t-body-md text-body">관련 법령 요약집, 자격증 기출문제, 실습 워크시트 및 보고서 양식을 키워드로 빠르게 검색하고 다운로드하세요.</p>
+        </div>
+
+        <!-- Support-style 56px Pill Search Bar -->
+        <div class="support-search-wrap">
+          <svg class="support-search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="resourceSearchInput" class="support-search-bar" placeholder="자료명, 과목명, 법령 키워드 검색 (예: 경비업법, 2.14m, X-ray)" aria-label="자료실 검색" />
+        </div>
+
+        <div class="filter-bar" id="resourceFilterBar">
+          <button class="filter-pill active" data-rescat="all">전체 자료</button>
+          <button class="filter-pill" data-rescat="법령·이론">법령·이론</button>
+          <button class="filter-pill" data-rescat="실습양식">실습양식</button>
+          <button class="filter-pill" data-rescat="자격증·기출">자격증·기출</button>
+        </div>
+
+        <div class="support-list" id="resourceList">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 7: INTERACTIVE LEARNING QUIZ (DARK CANVAS)
+         ==================================================================== -->
+    <section id="quiz" class="band band-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">SELF-CHECK QUIZ</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">학습확인 퀴즈</h2>
+          <p class="t-body-md text-body">교과목별 핵심 개념을 직접 풀어보고 즉시 채점 및 해설을 확인하세요. 최고 점수는 기기에 자동 기록됩니다.</p>
+        </div>
+
+        <div class="filter-bar" id="quizSubjectBar" role="tablist" aria-label="퀴즈 과목 선택">
+          <button class="filter-pill active" data-quiz="경호학">경호학 핵심퀴즈</button>
+          <button class="filter-pill" data-quiz="민간경비론">민간경비론 핵심퀴즈</button>
+          <button class="filter-pill" data-quiz="항공보안">항공보안 핵심퀴즈</button>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-header-bar">
+            <div>
+              <h3 class="t-heading-xl" id="quizTitle">경호학 핵심퀴즈</h3>
+              <p class="t-caption-md text-mute" id="quizBestScore">최고 기록: 아직 응시 기록 없음</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-secondary-dark btn-sm" id="resetQuizBtn">초기화</button>
+              <button class="btn btn-commerce btn-sm" id="gradeQuizBtn">채점하기</button>
+            </div>
+          </div>
+
+          <div id="quizContainer">
+            <!-- Quiz questions rendered dynamically -->
+          </div>
+
+          <div class="quiz-result-box" id="quizResultBox">
+            <div>
+              <div class="t-caption-md" style="color:var(--link-dark);">채점 결과</div>
+              <div class="t-display-md" id="quizScoreText">0 / 5 정답 (0점)</div>
+              <p class="t-body-sm text-body" id="quizFeedbackText" style="margin-top:4px;"></p>
+            </div>
+            <button class="btn btn-primary" id="retryQuizBtn">다시 도전하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 8: CONTACT & OFFICE HOURS (LIGHT CANVAS)
+         ==================================================================== -->
+    <section id="contact" class="band band-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-info">CONTACT &amp; CONSULTATION</span>
+          <h2 class="t-display-lg" style="margin-top:12px;">연락처 및 상담 안내</h2>
+          <p class="t-body-md text-body">교과목 질문, 진로·자격증 상담, 연구 문의는 연구실 방문 또는 아래 신청 양식을 이용해 주세요.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-card">
+            <h3 class="t-heading-xl" style="margin-bottom:16px;">연구실 안내</h3>
+            <div class="contact-row">
+              <div>
+                <div class="t-caption-md text-mute">소속 및 위치</div>
+                <div class="t-body-strong">경운대학교 항공보안경호학부</div>
+                <div class="t-body-sm text-body">경상북도 구미시 산동읍 강동로 730 (본교 캠퍼스)</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div>
+                <div class="t-caption-md text-mute">이메일</div>
+                <div class="t-body-strong" id="profEmailText">yhcho@ikw.ac.kr</div>
+              </div>
+              <button class="btn btn-secondary-light btn-sm" id="copyEmailBtn">이메일 복사</button>
+            </div>
+            <div class="contact-row">
+              <div>
+                <div class="t-caption-md text-mute">정기 상담 시간 (Office Hours)</div>
+                <div class="t-body-strong">매주 화 · 목요일 14:00 ~ 17:00</div>
+                <div class="t-body-sm text-body">사전 예약 시 기타 요일 및 온라인(Zoom) 상담 가능</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div>
+                <div class="t-caption-md text-mute">부설 교육기관</div>
+                <div class="t-body-strong">경운대학교 항공보안교육원</div>
+                <div class="t-body-sm text-body">국토교통부 지정 항공보안 전문교육기관</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Consultation Request Form -->
+          <div class="contact-card">
+            <h3 class="t-heading-xl" style="margin-bottom:16px;">질문 및 상담 예약</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="studentName">이름 / 학번</label>
+                <input type="text" id="studentName" class="text-input" placeholder="예: 홍길동 (20261234)" required />
+                <div class="form-error" id="errName">이름과 학번을 입력해 주세요.</div>
+              </div>
+              <div class="form-group">
+                <label for="inquiryType">문의 유형</label>
+                <select id="inquiryType" class="text-input">
+                  <option value="교과목 질문">교과목 및 과제 질문</option>
+                  <option value="진로·자격증 상담">진로 및 자격증(경비지도사·신변보호사) 상담</option>
+                  <option value="출결·시험 문의">출결 및 시험 관련 문의</option>
+                  <option value="연구·특강 문의">연구 및 외부 특강 문의</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inquiryMessage">문의 내용</label>
+                <textarea id="inquiryMessage" class="text-input" placeholder="질문 내용이나 희망 상담 일시를 구체적으로 작성해 주세요." required></textarea>
+                <div class="form-error" id="errMessage">문의 내용을 5자 이상 입력해 주세요.</div>
+              </div>
+              <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+                <button type="submit" class="btn btn-primary">상담 신청 접수</button>
+                <button type="reset" class="btn btn-secondary-light">내용 지우기</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (BRAND BLUE FULL-BLEED CHAPTER)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 3L31 8.5V17.5C31 25.2 25.5 31.1 18 33.5C10.5 31.1 5 25.2 5 17.5V8.5L18 3Z" fill="#ffffff"/>
+              <path d="M18 9L25 12V17.2C25 21.6 22 25.1 18 26.6C14 25.1 11 21.6 11 17.2V12L18 9Z" stroke="#0070d1" stroke-width="2"/>
+            </svg>
+            <strong class="t-heading-lg" style="font-weight:600;">항공보안경호학부 강의 포털</strong>
+          </div>
+          <p class="t-caption-md" style="color:rgba(255,255,255,0.88); max-width:360px;">
+            경운대학교 항공보안경호학부 조용훈 교수 담당 교과목의 학습 자료, 연구 성과 및 자가진단 퀴즈를 제공하는 공식 강의 홈페이지입니다.
+          </p>
+        </div>
+
+        <div>
+          <div class="t-heading-md">바로가기</div>
+          <ul class="footer-links">
+            <li><a href="#professor">교수자소개</a></li>
+            <li><a href="#courses">교과목 소개</a></li>
+            <li><a href="#lectures">주차별 강의자료</a></li>
+            <li><a href="#research">연구실적</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="t-heading-md">학습 지원</div>
+          <ul class="footer-links">
+            <li><a href="#resources">자료실 검색</a></li>
+            <li><a href="#quiz">학습확인 퀴즈</a></li>
+            <li><a href="#contact">상담 예약</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="t-heading-md">관련 기관</div>
+          <ul class="footer-links">
+            <li><a href="https://www.ikw.ac.kr" target="_blank" rel="noopener noreferrer">경운대학교 홈페이지</a></li>
+            <li><a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터 (경비업법)</a></li>
+            <li><a href="#top">맨 위로 이동 ↑</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom t-caption-sm">
+        <span>© 2026 경운대학교 항공보안경호학부 조용훈 교수 연구실. All rights reserved.</span>
+        <span>단일 HTML 반응형 웹 · 다크모드 및 접근성 글자 확대 지원</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL DIALOG (Course Detail / Lecture Note Preview)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge-info" id="modalBadge">상세 정보</span>
+          <h3 class="t-heading-xl" id="modalTitle" style="margin-top:8px;">제목</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="창 닫기">✕</button>
+      </div>
+      <div id="modalBody" class="t-body-md" style="color:var(--band-dark-body);"></div>
+      <div style="margin-top:24px; display:flex; justify-content:flex-end; gap:12px;">
+        <button class="btn btn-primary btn-sm" id="modalCloseAction">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       JAVASCRIPT: DATA & INTERACTIVITY
+       ====================================================================== -->
+  <script>
+    /* ----------------------------------------------------------------------
+       1. COURSE DATA (with custom 16:9 SVG thumbnails)
+       ---------------------------------------------------------------------- */
+    const COURSES = [
+      {
+        id: 'guard',
+        title: '경호학',
+        category: 'required',
+        badge: '전공필수 · 3학점',
+        shortDesc: '4대 경호원칙, 2.14m 안전거리 모델 및 360도 근접경호 대형 설계',
+        credits: '3학점 / 주 3시간',
+        eval: '중간 30% · 기말 30% · 팀 프로젝트(전술설계) 25% · 출석 15%',
+        goal: '국내외 주요 경호 사례 분석을 통해 방어·두뇌·3중·은밀경호 원칙을 실증적으로 이해하고, 반응시간과 가속도를 반영한 근접경호 전술 대형을 직접 설계한다.',
+        textbook: '최신 경호학 개론 및 자체 강의교안 (사례 분석 매트릭스 포함)',
+        svg: `<svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="180" fill="#121314"/>
+          <circle cx="160" cy="90" r="64" stroke="rgba(0,112,209,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="160" cy="90" r="38" stroke="#0070d1" stroke-width="2"/>
+          <circle cx="160" cy="90" r="10" fill="#0070d1"/>
+          <circle cx="160" cy="52" r="5" fill="#ffffff"/>
+          <circle cx="198" cy="90" r="5" fill="#ffffff"/>
+          <circle cx="160" cy="128" r="5" fill="#ffffff"/>
+          <circle cx="122" cy="90" r="5" fill="#ffffff"/>
+          <text x="16" y="162" fill="#53b1ff" font-size="11" font-weight="600">CLOSE PROTECTION · 2.14M MODEL</text>
+        </svg>`
+      },
+      {
+        id: 'private-security',
+        title: '민간경비론',
+        category: 'required',
+        badge: '전공필수 · 3학점',
+        shortDesc: '경비업법·공동주택관리법 분석 및 영국 SIA·미국 민간경비 비교 연구',
+        credits: '3학점 / 주 3시간',
+        eval: '중간 35% · 기말 35% · 법제 사례분석 과제 20% · 출석 10%',
+        goal: '한국 민간경비 산업의 법적·제도적 기반인 경비업법을 체계적으로 학습하고, 경비지도사 자격 취득과 현장 운영 효율화 방안을 탐구한다.',
+        textbook: '민간경비론 핵심교재 및 최신 경비업법·시행령 요약집',
+        svg: `<svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="180" fill="#121314"/>
+          <rect x="44" y="34" width="232" height="112" rx="6" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <line x1="64" y1="62" x2="180" y2="62" stroke="#0070d1" stroke-width="4" stroke-linecap="round"/>
+          <line x1="64" y1="84" x2="250" y2="84" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          <line x1="64" y1="102" x2="228" y2="102" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <line x1="64" y1="120" x2="196" y2="120" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <circle cx="244" cy="58" r="10" fill="#d53b00"/>
+          <text x="16" y="166" fill="#53b1ff" font-size="11" font-weight="600">PRIVATE SECURITY ACT &amp; POLICY</text>
+        </svg>`
+      },
+      {
+        id: 'martial-arts',
+        title: '무술 1 · 2',
+        category: 'practical',
+        badge: '전공실기 · 2학점',
+        shortDesc: '근접 상황 물리적 방어, 제압·체포술 및 비례성 원칙 기반 현장 대응',
+        credits: '2학점 / 주 2시간 (실기)',
+        eval: '실기평가 60% · 영상 분석 과제 20% · 출석 및 태도 20%',
+        goal: '경호·보안 현장에서 발생할 수 있는 돌발 위협에 대해 법적 정당방위 범위 내에서 신속하고 안전하게 제압·호신할 수 있는 실전 체포술을 숙달한다.',
+        textbook: '경호무도 실기 매뉴얼 및 동작 분석 영상 자료',
+        svg: `<svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="180" fill="#121314"/>
+          <path d="M50 135L125 55L185 110L270 42" stroke="#0070d1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="125" cy="55" r="7" fill="#ffffff"/>
+          <circle cx="185" cy="110" r="7" fill="#d53b00"/>
+          <circle cx="270" cy="42" r="7" fill="#53b1ff"/>
+          <text x="16" y="162" fill="#53b1ff" font-size="11" font-weight="600">DEFENSIVE TACTICS &amp; ARREST</text>
+        </svg>`
+      },
+      {
+        id: 'aviation-security',
+        title: '항공보안실무',
+        category: 'elective',
+        badge: '전공선택 · 3학점',
+        shortDesc: 'X-ray CBT 판독 역량 강화, 위해물품 식별 및 공항 대테러 보안 체계',
+        credits: '3학점 / 주 3시간',
+        eval: 'CBT 판독 실습 40% · 지필평가 40% · 발표 10% · 출석 10%',
+        goal: '국제민간항공기구(ICAO) 기준과 항공보안법을 바탕으로 보안검색 절차, X-ray 영상 판독 기술, 다중이용시설 대테러 대응 프로토콜을 익힌다.',
+        textbook: '항공보안법 해설 및 항공보안교육원 CBT 실습 자료',
+        svg: `<svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="180" fill="#121314"/>
+          <rect x="48" y="38" width="224" height="96" rx="8" fill="#181818" stroke="#0070d1" stroke-width="1.5"/>
+          <line x1="160" y1="38" x2="160" y2="134" stroke="#d53b00" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M96 86H138M117 65V107" stroke="#53b1ff" stroke-width="2.5"/>
+          <rect x="184" y="64" width="58" height="44" rx="4" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="16" y="162" fill="#53b1ff" font-size="11" font-weight="600">AVIATION SECURITY · X-RAY CBT</text>
+        </svg>`
+      }
+    ];
+
+    /* ----------------------------------------------------------------------
+       2. WEEKLY LECTURE DATA
+       ---------------------------------------------------------------------- */
+    const LECTURES = {
+      '경호학': [
+        { week: 1, title: '오리엔테이션 및 경호학의 개념', summary: '교과목 운영 안내, 경호의 정의와 현대적 패러다임 변화, 학습목표 설정.' },
+        { week: 2, title: '경호의 4대 원칙과 사례 분석', summary: '방어경호·두뇌경호·3중경호·은밀경호 원칙의 이론적 배경 및 국내외 8대 경호 사건 매트릭스 분석.' },
+        { week: 3, title: '근접경호 안전거리(2.14m)와 360° 대형', summary: '기존 2.14m 모델의 한계 검토, 반응시간·가속도를 반영한 수정 모델 및 360도 경계 전술 대형 설계.' },
+        { week: 4, title: '선발경호와 사전 안전검측', summary: '행사장 사전 답사, 동선 취약점 분석, 폭발물·위해물품 검측 절차 실습.' },
+        { week: 5, title: '도보 및 차량 이동 경호 전술', summary: '인원수별 도보 대형(1·2·4·5인) 전환 요령과 차량 승하차·행렬(Motorcade) 보호 기법.' },
+        { week: 6, title: '돌발 상황 대응 및 대피(Evacuation) 절차', summary: '위협 감지 → 방호벽 형성 → 1차 엄폐 → 신속 대피(Cover & Evacuate) 단계별 프로토콜.' },
+        { week: 7, title: '다중운집 행사 안전관리 및 패닉 예방', summary: '군중 밀집도 임계치 분석, 병목구간 통제, 압사·군중 패닉 예방을 위한 동선 설계.' },
+        { week: 8, title: '중간고사 (이론 및 사례분석 평가)', summary: '1~7주차 핵심 이론 및 국내외 경호 실패 사례 원인 진단 평가.' },
+        { week: 9, title: '스마트 경호와 첨단 보안 장비 활용', summary: '드론 탐지, 열화상 CCTV, AI 영상분석 등 최신 경호 기술의 현장 적용.' },
+        { week: 10, title: '공경호와 사경호(민간경호)의 협력 체계', summary: '대통령경호처, 경찰청, 민간경호업체 간 역할 분담 및 합동 안전관리 체계.' },
+        { week: 11, title: 'AI 활용 도면 기반 경호원 배치 실습', summary: '실제 행사장 평면도를 바탕으로 취약 지점을 도출하고 경호 인력을 배치하는 워크시트 실습.' },
+        { week: 12, title: '경호 윤리와 법적 책임 범위', summary: '신변보호 업무 수행 시 정당방위, 긴급피난, 개인정보보호 및 직업윤리 기준.' },
+        { week: 13, title: '국제 요인 경호와 대테러 트렌드', summary: '외로운 늑대(Lone Wolf) 및 소프트 타깃 테러 양상 변화와 국제 경호 기준.' },
+        { week: 14, title: '팀별 종합 전술 설계 프로젝트 발표', summary: '가상 VIP 행사 시나리오에 대한 경호계획서 발표 및 상호 피드백.' },
+        { week: 15, title: '기말고사 및 학기 총정리', summary: '전체 교과목 핵심 요약 평가 및 진로·자격증 연계 피드백.' }
+      ],
+      '민간경비론': [
+        { week: 1, title: '민간경비의 의의와 발전사', summary: '치안 수요 증가에 따른 민간경비의 역할 확대와 공경비와의 관계 이해.' },
+        { week: 2, title: '경비업법 총칙 및 경비업의 5대 분류', summary: '시설·호송·신변보호·기계·특수경비업의 법적 정의와 허가 요건 비교.' },
+        { week: 3, title: '경비업법과 공동주택관리법의 법적 중첩', summary: '아파트 경비원 업무 범위 논란, 법령 간 충돌 지점과 제도 개선 방안.' },
+        { week: 4, title: '경비지도사 제도와 전문성 강화', summary: '일반경비지도사·기계경비지도사의 선임 기준, 직무 권한 및 자격시험 전략.' },
+        { week: 5, title: '영국 SIA 및 미국 민간경비 모델 비교', summary: '영국 SIA 면허제도와 미국 주별 민간경비 규제 체계 비교를 통한 한국 제도 시사점.' },
+        { week: 6, title: '기계경비시스템과 물리적 보안 설계', summary: '감지기·관제센터·출동대응 체계 및 범죄예방환경설계(CPTED) 기초.' },
+        { week: 7, title: '특수경비원과 국가중요시설 방호', summary: '공항·항만·발전소 등 국가중요시설의 특수경비원 무기 휴대 및 직무 권한.' },
+        { week: 8, title: '중간고사 (경비업법 핵심 평가)', summary: '1~7주차 민간경비 이론 및 경비업법 조항 적용 평가.' },
+        { week: 9, title: '민간경비의 손해배상과 행정처분', summary: '경비업자 및 경비원의 의무 위반 시 허가취소·영업정지·과태료 기준.' },
+        { week: 10, title: '청원경찰법과 경비업법의 비교 분석', summary: '청원경찰의 신분, 권한, 징계 체계와 특수경비원 제도의 차이점.' },
+        { week: 11, title: '민간조사(탐정) 산업과 보안 영역 확장', summary: '민간조사 제도의 국내외 현황과 민간경비 산업과의 융합 가능성.' },
+        { week: 12, title: '산업보안 및 정보보호 기초', summary: '기업 핵심기술 유출 방지, 내부자 위협 관리 및 물리·정보보안 융합.' },
+        { week: 13, title: '경비현장 분쟁 판례 분석 워크숍', summary: '실제 경비현장 민·형사 판례를 통한 적법한 직무집행 한계 학습.' },
+        { week: 14, title: '한국 민간경비의 효율적 운영방안 토론', summary: 'AI·로봇 경비 도입과 인력 고령화 대응 등 미래 산업 전략 논의.' },
+        { week: 15, title: '기말고사 및 종합 피드백', summary: '학기 전체 법제·정책 종합 평가.' }
+      ],
+      '무술1·2': [
+        { week: 1, title: '안전수칙, 낙법 및 기본 보법', summary: '부상 예방을 위한 전·후·측방 낙법과 경호 현장에 적합한 중심 이동 보법.' },
+        { week: 2, title: '거리 유지(Distance Control)와 방어 자세', summary: '비공격적 경계 자세(Interview Stance)와 위협 거리 확보 훈련.' },
+        { week: 3, title: '잡기 해제 및 손목 관절기 기초', summary: '손목·멱살 제압 시 지렛대 원리를 이용한 안전한 이탈 및 통제 기술.' },
+        { week: 4, title: '타격 방어와 진입(Entry) 기술', summary: '돌발 주먹·발차기 공격에 대한 방어 블록과 근접 균형 무너뜨리기.' },
+        { week: 5, title: '연행술 및 2인 1조 협동 제압', summary: '난동자 안전 연행 자세와 동료 경호원과의 협동 통제 시나리오.' },
+        { week: 6, title: '흉기(단도·둔기) 위협 방어 원리', summary: '흉기 공격 각도별 회피, 거리 확보 및 최후의 물리적 대응 원칙.' },
+        { week: 7, title: '중간 실기 점검 (영상 캡처 피드백)', summary: '개인별 기본 방어·제압 동작 촬영 및 루브릭 기반 피드백.' },
+        { week: 8, title: '중간 실기 평가', summary: '낙법·이탈·연행술 종합 실기 평가.' },
+        { week: 9, title: '경호봉(삼단봉) 기본 파지 및 방어술', summary: '비례성 원칙에 따른 경호장비 휴대, 전개 및 비치명 부위 방어 훈련.' },
+        { week: 10, title: '수갑·포승 활용 안전 제압 절차', summary: '적법한 현행범 체포 상황에서의 안전 결박 및 인권 보호 수칙.' },
+        { week: 11, title: '좁은 공간(엘리베이터·복도) 대응 실기', summary: '제한된 공간 내 VIP 엄폐와 위협자 차단 전술.' },
+        { week: 12, title: '군중 속 돌발 접근자 차단 훈련', summary: '다중운집 환경에서 비폭력적 신체 차단(Body Blocking)과 동선 확보.' },
+        { week: 13, title: '종합 시나리오 실전 롤플레이', summary: '위협 감지부터 제압·대피까지 전 과정 팀 단위 시뮬레이션.' },
+        { week: 14, title: '기말 실기 최종 리허설', summary: '평가 항목별 교정 및 부상 방지 컨디셔닝.' },
+        { week: 15, title: '기말 실기 평가', summary: '종합 방어·제압·대피 실기 최종 평가.' }
+      ]
+    };
+
+    /* ----------------------------------------------------------------------
+       3. RESEARCH DATA
+       ---------------------------------------------------------------------- */
+    const RESEARCH_ITEMS = [
+      {
+        category: 'journal',
+        badge: '학술지 논문 · 진행/투고',
+        year: '2026',
+        title: '한국 전통 4대 경호원칙(방어·두뇌·3중·은밀경호)의 실증적 타당성 평가 연구',
+        venue: '국내외 8대 경호사건 비교 코딩 및 문헌분석 기반 연구',
+        abstract: '기존 경호학 교과서에서 관행적으로 서술되어 온 방어경호·두뇌경호·3중경호·은밀경호의 4대 원칙을 국내외 주요 요인 피습 및 경호 사례 8건에 적용하여 코딩 분석함으로써, 현대 위협 환경에서의 실효성과 보완 방향을 실증적으로 제시한다.'
+      },
+      {
+        category: 'journal',
+        badge: '학술지 논문',
+        year: '2026',
+        title: '한국 민간경호시스템의 효율적 운영방안에 관한 연구: 경비업법과 영·미 모델의 비교를 중심으로',
+        venue: '한국경호경비학회 / 국제인문사회연구학회지 투고 연구',
+        abstract: '한국 경비업법 체계의 구조적 한계를 진단하고, 영국 SIA(Security Industry Authority)의 통합 면허관리 모델 및 미국의 민간경비 운영 사례와 비교 분석하여 민간경호 전문성 강화 및 법제 개선 방안을 도출하였다.'
+      },
+      {
+        category: 'project',
+        badge: '연구과제 · 연구책임자',
+        year: '2026',
+        title: '근접경호 운동학적 안전거리 모델(2.14m 수정 모델) 및 다중운집 패닉 예방 연구',
+        venue: '경운대학교 학술연구과제 (연구책임자)',
+        abstract: '공격자의 가속도와 경호원의 인지·반응시간을 반영한 운동학적 근접경호 안전거리 모델을 정립하고, 다중운집 행사장의 병목 구간 패닉을 사전 예방하기 위한 공간·인력 배치 기준을 연구한다.'
+      },
+      {
+        category: 'lecture',
+        badge: '특강·교육',
+        year: '2026',
+        title: '항공보안 X-ray CBT 판독 수준향상 교육 및 대테러·보안 전문가 특강 총괄',
+        venue: '경운대학교 항공보안교육원 · 프라임홀 (우정사업본부, 시큐텍, 인천공항경찰단·국무조정실 대테러센터 초청)',
+        abstract: '국토교통부 지정 항공보안교육원에서 현장 실무자 대상 X-ray CBT 판독 향상 과정을 설계·운영하고, 재학생 400여 명 대상 대테러·항공보안 특강 및 스마트 경호·경비 전문가 양성과정(26시간)을 성공적으로 수행하였다.'
+      }
+    ];
+
+    /* ----------------------------------------------------------------------
+       4. RESOURCE CENTER DATA
+       ---------------------------------------------------------------------- */
+    const RESOURCES = [
+      {
+        id: 'res-1',
+        title: '2026 경비업법 및 공동주택관리법 핵심 비교 요약집',
+        category: '법령·이론',
+        format: 'TXT / 요약본',
+        updated: '2026.12',
+        content: '[경비업법 & 공동주택관리법 핵심 요약]\n1. 경비업의 5대 분류: 시설, 호송, 신변보호, 기계, 특수경비업\n2. 공동주택 경비원의 업무 범위: 경비 업무 외 청소·분리수거·주차관리 등 대통령령이 정하는 관리업무 수행 가능\n3. 핵심 쟁점: 경비업법상 전업주의 원칙과 공동주택 현장 현실 간의 조화 및 처우 개선'
+      },
+      {
+        id: 'res-2',
+        title: '근접경호 2.14m 안전거리 수정 모델 및 360° 대형 설계 가이드',
+        category: '법령·이론',
+        format: 'TXT / 가이드',
+        updated: '2026.12',
+        content: '[근접경호 안전거리 & 대형 설계 가이드]\n1. 기존 2.14m 기준의 한계: 정지 상태 전제, 돌발 가속 및 인지 반응시간(0.25~0.5초) 미반영\n2. 수정 모델: 위협자 이동거리 = 반응시간 × 초기속도 + 0.5 × 가속도 × 시간²\n3. 360도 경계 원칙: 사각지대(Blind Spot) 제거 및 내곽·외곽선 중첩 배치'
+      },
+      {
+        id: 'res-3',
+        title: '행사장 평면도 기반 경호원 배치 실습 워크시트 (AI 활용)',
+        category: '실습양식',
+        format: 'TXT / 양식',
+        updated: '2026.11',
+        content: '[행사장 경호원 배치 실습 워크시트]\n- 학번/이름:\n- 대상 행사장 유형: (강당 / 야외광장 / 공항 터미널)\n1. 주 출입구 및 비상 대피로 식별:\n2. 1선(근접)·2선(내곽)·3선(외곽) 인력 배치 계획:\n3. 돌발 위협 시 1차 엄폐 및 대피 동선:'
+      },
+      {
+        id: 'res-4',
+        title: '경비지도사 · 신변보호사 기출 핵심 포인트 정리',
+        category: '자격증·기출',
+        format: 'TXT / 기출요약',
+        updated: '2026.10',
+        content: '[자격증 핵심 빈출 포인트]\n1. 경비지도사: 경비업 허가 유효기간(5년), 결격사유, 교육시간(신임 24시간 등)\n2. 신변보호사: 경호의 4대 원칙, 선발경호 절차, 도보·차량 대형의 특징\n3. 항공보안: X-ray 유기물(오렌지)·무기물(블루)·혼합물(그린) 색상 판독 원리'
+      },
+      {
+        id: 'res-5',
+        title: 'X-ray 보안검색 CBT 판독 색상·물성 기초 매뉴얼',
+        category: '법령·이론',
+        format: 'TXT / 매뉴얼',
+        updated: '2026.08',
+        content: '[X-ray 영상 판독 기초]\n- 오렌지(주황): 유기물 (폭약, 플라스틱, 음식물, 의류 등 저원자번호)\n- 그린(초록): 혼합물 및 경금속 (알루미늄, 유리 등)\n- 블루(파랑): 무기물 및 고밀도 금속 (철, 구리, 총기류, 도검류 등)\n- 블랙(검정): X-ray 투과 불가 고밀도 물체 (반드시 개봉 검색 실시)'
+      }
+    ];
+
+    /* ----------------------------------------------------------------------
+       5. QUIZ DATA
+       ---------------------------------------------------------------------- */
+    const QUIZZES = {
+      '경호학': [
+        {
+          q: '다음 중 한국의 전통적 4대 경호원칙에 해당하지 않는 것은?',
+          options: ['방어경호의 원칙', '두뇌경호의 원칙', '공격선제의 원칙', '3중경호의 원칙'],
+          answer: 2,
+          explain: '전통적 4대 경호원칙은 방어경호, 두뇌경호, 3중경호, 은밀경호입니다. 경호는 공격이 아닌 방어와 예방을 본질로 합니다.'
+        },
+        {
+          q: '3중 경호 체계에서 경호대상자의 가장 가까운 거리에서 신체적 방호벽을 형성하는 구역은?',
+          options: ['제1선 (근접·안전구역)', '제2선 (내곽·경비구역)', '제3선 (외곽·경계구역)', '예비 통제선'],
+          answer: 0,
+          explain: '제1선(안전구역)은 경호대상자와 가장 밀접한 근접경호 구역으로, 위협 발생 시 즉각적인 방호와 대피를 담당합니다.'
+        },
+        {
+          q: '근접경호 안전거리(2.14m 모델)를 현대적으로 보완할 때 반드시 추가 고려해야 할 핵심 변수는?',
+          options: ['행사장 조명 밝기', '경호원의 인지·반응시간과 위협자의 가속도', 'VIP의 의상 색상', '행사 초청장 인쇄 매수'],
+          answer: 1,
+          explain: '실제 돌발 위협에서는 경호원의 인지·반응시간과 위협자의 돌진 가속도를 반영해야 현실적인 안전거리를 산출할 수 있습니다.'
+        },
+        {
+          q: '돌발 피습 상황 발생 시 근접경호원의 올바른 대응 순서는?',
+          options: ['범인 추격 → 체포 → 대피', '위협 경고 → 방호벽 형성(엄폐) → 신속 대피', '사진 촬영 → 경찰 신고 → 대기', '관중 해산 → 현장 보존 → 보고'],
+          answer: 1,
+          explain: '근접경호의 최우선 임무는 범인 검거가 아니라 경호대상자의 생명 보호(Cover & Evacuate)입니다.'
+        },
+        {
+          q: '다중운집 행사에서 군중 패닉과 압사 사고를 예방하기 위해 가장 중요한 사전 조치는?',
+          options: ['모든 출입구 폐쇄', '단방향 동선 분리 및 밀집도 모니터링', '음향 볼륨 최대화', '안내 표지판 제거'],
+          answer: 1,
+          explain: '양방향 교차 충돌을 막는 단방향 동선 설계와 실시간 밀집도 관리(병목 해소)가 군중 안전관리의 핵심입니다.'
+        }
+      ],
+      '민간경비론': [
+        {
+          q: '현행 「경비업법」상 경비업의 5가지 업무 분류에 포함되지 않는 것은?',
+          options: ['시설경비업무', '호송경비업무', '신변보호업무', '사설탐정업무'],
+          answer: 3,
+          explain: '경비업법 제2조에 따른 경비업은 시설, 호송, 신변보호, 기계, 특수경비업무의 5가지입니다.'
+        },
+        {
+          q: '영국의 민간경비 통합 규제 및 면허 발급을 전담하는 기구는?',
+          options: ['SIA (Security Industry Authority)', 'TSA (Transportation Security Administration)', 'FBI', 'ICAO'],
+          answer: 0,
+          explain: '영국은 2001년 민간경비산업법에 근거해 설립된 SIA가 민간경비 면허와 표준을 통합 관리합니다.'
+        },
+        {
+          q: '공동주택(아파트) 경비원이 경비 업무 외에 예외적으로 수행할 수 있는 업무를 규정한 법령은?',
+          options: ['도로교통법', '공동주택관리법', '항공보안법', '소방기본법'],
+          answer: 1,
+          explain: '공동주택관리법 개정을 통해 아파트 경비원은 경비 업무 외에도 청소·분리수거·주차관리 등 대통령령이 정하는 관리업무를 수행할 수 있습니다.'
+        },
+        {
+          q: '국가중요시설의 경비 및 도난·화재·위험 발생 방지를 위해 무기를 휴대할 수 있는 경비원은?',
+          options: ['일반 시설경비원', '특수경비원', '기계경비원', '행사 안내요원'],
+          answer: 1,
+          explain: '공항·항만·발전소 등 국가중요시설에 배치되는 특수경비원은 경비업법에 따라 일정 요건하에 무기 휴대가 허용됩니다.'
+        },
+        {
+          q: '경비업법상 경비업 허가의 유효기간은 허가받은 날로부터 몇 년인가?',
+          options: ['1년', '3년', '5년', '10년'],
+          answer: 2,
+          explain: '경비업 허가의 유효기간은 5년이며, 계속 영업을 위해서는 기간 만료 전 갱신 허가를 받아야 합니다.'
+        }
+      ],
+      '항공보안': [
+        {
+          q: '항공보안 X-ray 검색 장비에서 폭발물·플라스틱 등 유기물(저원자번호 물질)을 표시하는 기본 색상은?',
+          options: ['파란색 (Blue)', '주황색 (Orange)', '초록색 (Green)', '보라색 (Purple)'],
+          answer: 1,
+          explain: 'X-ray 판독에서 유기물은 주황색(Orange), 무기물·고밀도 금속은 파란색(Blue), 혼합물은 초록색(Green)으로 표시됩니다.'
+        },
+        {
+          q: 'X-ray 모니터 화면에 X선이 투과하지 못해 완전한 검정색(Black)으로 표시된 물체에 대한 올바른 조치는?',
+          options: ['안전한 물체로 간주하고 통과시킨다', '반드시 개봉 검색 등 추가 확인 절차를 실시한다', '승객에게 구두로만 질문한다', '기계 오류이므로 무시한다'],
+          answer: 1,
+          explain: 'X선이 투과하지 못한 고밀도 물체 내부에는 위해물품이 은닉될 수 있으므로 반드시 정밀/개봉 검색을 수행해야 합니다.'
+        },
+        {
+          q: '국제 민간항공 보안의 국제 표준 및 권고사항(SARPs)을 제정하는 유엔 산하 전문기구는?',
+          options: ['WHO', 'ICAO (국제민간항공기구)', 'UNESCO', 'WTO'],
+          answer: 1,
+          explain: 'ICAO(International Civil Aviation Organization)는 부속서 17(Annex 17)을 통해 국제 항공보안 표준을 규정합니다.'
+        },
+        {
+          q: '보안검색요원의 판독 역량을 체계적으로 훈련·평가하기 위해 실제 위협 이미지를 투사하는 교육 방식은?',
+          options: ['CBT (Computer Based Training) 및 TIP', '단순 필기시험', '체력측정', '어학시험'],
+          answer: 0,
+          explain: 'CBT(컴퓨터 기반 판독 훈련)와 TIP(위협이미지투사시스템)은 항공보안 검색요원의 판독 수준 향상에 핵심적으로 활용됩니다.'
+        },
+        {
+          q: '항공기 기내 반입이 엄격히 제한되는 액체·겔류(LAGs)의 국제선 기본 휴대 기준은?',
+          options: ['개별 용기 500ml 이하', '개별 용기 100ml 이하, 1L 투명 지퍼백 1개', '제한 없음', '개별 용기 300ml 이하'],
+          answer: 1,
+          explain: '국제선 기내 반입 액체·겔류는 개별 용기당 100ml 이하로 총 1L 규격의 투명 지퍼백 1개에 담아야 합니다.'
+        }
+      ]
+    };
+
+    /* ----------------------------------------------------------------------
+       6. STATE & LOCALSTORAGE HELPERS
+       ---------------------------------------------------------------------- */
+    const STORAGE_KEYS = {
+      THEME: 'avsec_theme',
+      FONT_SCALE: 'avsec_font_scale',
+      COMPLETED_WEEKS: 'avsec_completed_weeks',
+      QUIZ_BEST: 'avsec_quiz_best'
+    };
+
+    let currentSubject = '경호학';
+    let currentQuizSubject = '경호학';
+    let quizAnswers = {};
+    let quizGraded = false;
+
+    function getCompletedWeeks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPLETED_WEEKS)) || {};
+      } catch { return {}; }
+    }
+
+    function saveCompletedWeeks(obj) {
+      localStorage.setItem(STORAGE_KEYS.COMPLETED_WEEKS, JSON.stringify(obj));
+    }
+
+    function getQuizBest() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.QUIZ_BEST)) || {};
+      } catch { return {}; }
+    }
+
+    function saveQuizBest(obj) {
+      localStorage.setItem(STORAGE_KEYS.QUIZ_BEST, JSON.stringify(obj));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    /* ----------------------------------------------------------------------
+       7. RENDERERS
+       ---------------------------------------------------------------------- */
+    function renderCourses(filter = 'all') {
+      const grid = document.getElementById('courseGrid');
+      const list = filter === 'all' ? COURSES : COURSES.filter(c => c.category === filter);
+      grid.innerHTML = list.map(c => `
+        <article class="game-tile" tabindex="0" role="button" data-course-id="${c.id}" aria-label="${c.title} 상세 보기">
+          <div class="game-tile-media">
+            ${c.svg}
+            <span class="badge-info game-tile-badge">${c.badge}</span>
+          </div>
+          <div class="game-tile-body">
+            <h3 class="t-heading-lg">${c.title}</h3>
+            <p class="t-body-sm text-body">${c.shortDesc}</p>
+            <div class="game-tile-footer t-caption-md">
+              <span>${c.credits}</span>
+              <strong>상세 계획 →</strong>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.game-tile').forEach(tile => {
+        const openDetail = () => {
+          const course = COURSES.find(x => x.id === tile.dataset.courseId);
+          if (!course) return;
+          openModal(course.badge, course.title, `
+            <p style="margin-bottom:16px;">${course.goal}</p>
+            <div style="padding:16px; background:#181818; border-radius:8px; border:1px solid rgba(229,229,229,0.2); display:grid; gap:10px;">
+              <div><strong style="color:#ffffff;">학점 및 시수:</strong> ${course.credits}</div>
+              <div><strong style="color:#ffffff;">평가 비율:</strong> ${course.eval}</div>
+              <div><strong style="color:#ffffff;">주교재 및 자료:</strong> ${course.textbook}</div>
+            </div>
+          `);
+        };
+        tile.addEventListener('click', openDetail);
+        tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(); } });
+      });
+    }
+
+    function updateProgressUI() {
+      const completed = getCompletedWeeks();
+      const totalWeeks = Object.values(LECTURES).reduce((acc, arr) => acc + arr.length, 0);
+      const doneCount = Object.values(completed).filter(Boolean).length;
+      const pct = totalWeeks ? Math.round((doneCount / totalWeeks) * 100) : 0;
+
+      document.getElementById('navProgressText').textContent = `${pct}%`;
+      document.getElementById('navProgressFill').style.width = `${pct}%`;
+      document.getElementById('mainProgressFill').style.width = `${pct}%`;
+      document.getElementById('mainProgressPercent').textContent = `${pct}%`;
+      document.getElementById('progressDetailText').textContent = `전체 과목 기준 ${doneCount} / ${totalWeeks}주차 학습 완료 (브라우저 자동 저장)`;
+    }
+
+    function renderLectures(subject) {
+      currentSubject = subject;
+      const grid = document.getElementById('weekGrid');
+      const items = LECTURES[subject] || [];
+      const completed = getCompletedWeeks();
+
+      grid.innerHTML = items.map(item => {
+        const key = `${subject}_${item.week}`;
+        const isDone = !!completed[key];
+        return `
+          <article class="week-card ${isDone ? 'completed' : ''}">
+            <div class="week-card-top">
+              <span class="badge-info">${item.week}주차</span>
+              <label class="week-check-label">
+                <input type="checkbox" data-week-key="${key}" ${isDone ? 'checked' : ''} />
+                <span>${isDone ? '수강 완료' : '완료 체크'}</span>
+              </label>
+            </div>
+            <h3 class="t-heading-md">${item.title}</h3>
+            <p class="t-body-sm text-body">${item.summary}</p>
+            <div class="week-actions">
+              <button class="btn btn-primary btn-sm" data-preview-week="${item.week}">핵심요약 보기</button>
+              <button class="btn btn-secondary-light btn-sm" data-download-week="${item.week}">강의안 받기</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const state = getCompletedWeeks();
+          state[cb.dataset.weekKey] = cb.checked;
+          saveCompletedWeeks(state);
+          renderLectures(currentSubject);
+          updateProgressUI();
+          showToast(cb.checked ? '학습 완료로 기록되었습니다.' : '완료 체크가 해제되었습니다.');
+        });
+      });
+
+      grid.querySelectorAll('[data-preview-week]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = Number(btn.dataset.previewWeek);
+          const item = items.find(x => x.week === w);
+          openModal(`${subject} · ${w}주차 강의노트`, item.title, `
+            <p style="margin-bottom:16px;">${item.summary}</p>
+            <div style="padding:16px; background:#181818; border-radius:8px; border:1px solid rgba(229,229,229,0.2);">
+              <strong style="color:#53b1ff; display:block; margin-bottom:8px;">학습 점검 포인트</strong>
+              <ul style="padding-left:20px; display:grid; gap:6px;">
+                <li>본 주차의 핵심 개념 및 관련 법령·원칙을 자신의 언어로 설명할 수 있는가?</li>
+                <li>실제 경호·보안 현장의 사례에 적용했을 때의 장점과 한계를 도출해 보았는가?</li>
+                <li>수강 후 하단 '학습확인 퀴즈' 섹션에서 이해도를 점검하세요.</li>
+              </ul>
+            </div>
+          `);
+        });
+      });
+
+      grid.querySelectorAll('[data-download-week]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = Number(btn.dataset.downloadWeek);
+          const item = items.find(x => x.week === w);
+          const text = `[경운대학교 항공보안경호학부 강의안]\n과목명: ${subject}\n주차: ${w}주차\n주제: ${item.title}\n\n핵심 요약:\n${item.summary}\n`;
+          downloadTextFile(`${subject}_${w}주차_강의요약.txt`, text);
+          showToast(`${subject} ${w}주차 강의요약 파일이 다운로드되었습니다.`);
+        });
+      });
+    }
+
+    function renderResearch(category = 'all') {
+      const listEl = document.getElementById('researchList');
+      const items = category === 'all' ? RESEARCH_ITEMS : RESEARCH_ITEMS.filter(r => r.category === category);
+
+      listEl.innerHTML = items.map((r, idx) => `
+        <article class="research-card">
+          <div class="research-top">
+            <div style="flex:1; min-width:240px;">
+              <div class="research-meta">
+                <span class="badge-info">${r.badge}</span>
+                <span class="badge-outline-dark">${r.year}</span>
+              </div>
+              <h3 class="t-heading-lg" style="margin-top:6px;">${r.title}</h3>
+              <p class="t-caption-md text-mute" style="margin-top:6px;">${r.venue}</p>
+            </div>
+            <button class="btn btn-secondary-dark btn-sm" data-toggle-abs="${idx}">초록 보기</button>
+          </div>
+          <div class="research-abstract t-body-sm" id="abs-${idx}">
+            ${r.abstract}
+          </div>
+        </article>
+      `).join('');
+
+      listEl.querySelectorAll('[data-toggle-abs]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const abs = document.getElementById(`abs-${btn.dataset.toggleAbs}`);
+          const isOpen = abs.classList.toggle('open');
+          btn.textContent = isOpen ? '초록 닫기' : '초록 보기';
+        });
+      });
+    }
+
+    function renderResources(query = '', category = 'all') {
+      const listEl = document.getElementById('resourceList');
+      const q = query.trim().toLowerCase();
+      const filtered = RESOURCES.filter(r => {
+        const matchCat = category === 'all' || r.category === category;
+        const matchQ = !q || r.title.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.content.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="support-row"><span class="text-mute">검색 조건에 일치하는 자료가 없습니다.</span></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => `
+        <div class="support-row">
+          <div class="support-row-info">
+            <div class="support-row-meta">
+              <span class="badge-info">${r.category}</span>
+              <span class="badge-outline-light">${r.format}</span>
+              <span class="t-caption-md text-mute">업데이트 ${r.updated}</span>
+            </div>
+            <div class="t-body-strong" style="margin-top:4px;">${r.title}</div>
+          </div>
+          <div class="support-row-actions">
+            <button class="btn btn-secondary-light btn-sm" data-res-preview="${r.id}">미리보기</button>
+            <button class="btn btn-primary btn-sm" data-res-download="${r.id}">다운로드</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-res-preview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = RESOURCES.find(x => x.id === btn.dataset.resPreview);
+          openModal(item.category, item.title, `<pre style="white-space:pre-wrap; font-family:inherit; line-height:1.6;">${item.content}</pre>`);
+        });
+      });
+
+      listEl.querySelectorAll('[data-res-download]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = RESOURCES.find(x => x.id === btn.dataset.resDownload);
+          downloadTextFile(`${item.title}.txt`, item.content);
+          showToast(`'${item.title}' 자료가 다운로드되었습니다.`);
+        });
+      });
+    }
+
+    function renderQuiz(subject) {
+      currentQuizSubject = subject;
+      quizAnswers = {};
+      quizGraded = false;
+
+      const questions = QUIZZES[subject] || [];
+      const bestMap = getQuizBest();
+      const best = bestMap[subject];
+
+      document.getElementById('quizTitle').textContent = `${subject} 핵심퀴즈 (${questions.length}문항)`;
+      document.getElementById('quizBestScore').textContent = best !== undefined
+        ? `최고 기록: ${best}점 / 100점`
+        : '최고 기록: 아직 응시 기록 없음';
+      document.getElementById('quizResultBox').classList.remove('show');
+
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = questions.map((item, qIdx) => `
+        <div class="quiz-item" data-qidx="${qIdx}">
+          <div class="t-caption-md" style="color:var(--link-dark); margin-bottom:6px;">QUESTION ${qIdx + 1}</div>
+          <div class="t-heading-md" style="line-height:1.45;">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-option" data-q="${qIdx}" data-o="${oIdx}">
+                <strong style="color:var(--link-dark);">${oIdx + 1}.</strong>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-explanation t-body-sm" id="exp-${qIdx}">
+            <strong style="color:#53b1ff;">해설:</strong> ${item.explain}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.quiz-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizGraded) return;
+          const q = Number(btn.dataset.q);
+          const o = Number(btn.dataset.o);
+          quizAnswers[q] = o;
+          container.querySelectorAll(`.quiz-option[data-q="${q}"]`).forEach(el => el.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    }
+
+    function gradeQuiz() {
+      const questions = QUIZZES[currentQuizSubject] || [];
+      if (Object.keys(quizAnswers).length < questions.length) {
+        showToast('모든 문항의 보기를 선택한 후 채점해 주세요.');
+        return;
+      }
+
+      quizGraded = true;
+      let correctCount = 0;
+
+      questions.forEach((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const optionBtns = document.querySelectorAll(`.quiz-option[data-q="${qIdx}"]`);
+        optionBtns.forEach(btn => {
+          const oIdx = Number(btn.dataset.o);
+          if (oIdx === item.answer) btn.classList.add('correct');
+          else if (oIdx === chosen && chosen !== item.answer) btn.classList.add('wrong');
+        });
+        document.getElementById(`exp-${qIdx}`).classList.add('show');
+        if (chosen === item.answer) correctCount++;
+      });
+
+      const score = Math.round((correctCount / questions.length) * 100);
+      const bestMap = getQuizBest();
+      if (bestMap[currentQuizSubject] === undefined || score > bestMap[currentQuizSubject]) {
+        bestMap[currentQuizSubject] = score;
+        saveQuizBest(bestMap);
+      }
+
+      document.getElementById('quizBestScore').textContent = `최고 기록: ${bestMap[currentQuizSubject]}점 / 100점`;
+      document.getElementById('quizScoreText').textContent = `${correctCount} / ${questions.length} 정답 (${score}점)`;
+      document.getElementById('quizFeedbackText').textContent =
+        score >= 80 ? '우수합니다! 핵심 개념을 정확히 이해하고 있습니다.' :
+        score >= 60 ? '양호합니다. 오답 해설을 확인하고 주차별 강의안을 복습해 보세요.' :
+        '기초 개념 복습이 필요합니다. 해설을 읽고 다시 도전해 보세요.';
+
+      const resultBox = document.getElementById('quizResultBox');
+      resultBox.classList.add('show');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ----------------------------------------------------------------------
+       8. UTILITIES (Download, Modal, Theme, Font Scale, Drawer, Contact)
+       ---------------------------------------------------------------------- */
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function openModal(badge, title, htmlBody) {
+      document.getElementById('modalBadge').textContent = badge;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlBody;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function initControls() {
+      // Theme Toggle (Chapter Light/Dark Rhythm vs Full Dark Mode)
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'chapter';
+      applyTheme(savedTheme);
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'chapter' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(STORAGE_KEYS.THEME, next);
+        showToast(next === 'dark' ? '전체 다크모드가 적용되었습니다.' : '기본 챕터 모드로 전환되었습니다.');
+      });
+
+      function applyTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        document.getElementById('themeIcon').textContent = mode === 'dark' ? '☀️' : '🌙';
+      }
+
+      // 3-Step Font Size Scale
+      const scales = ['1', '1.12', '1.25'];
+      const labels = { '1': 'A', '1.12': 'A+', '1.25': 'A++' };
+      const savedScale = localStorage.getItem(STORAGE_KEYS.FONT_SCALE) || '1';
+      applyScale(savedScale);
+
+      document.getElementById('fontScaleBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-font-scale') || '1';
+        const next = scales[(scales.indexOf(cur) + 1) % scales.length];
+        applyScale(next);
+        localStorage.setItem(STORAGE_KEYS.FONT_SCALE, next);
+        showToast(`글자 크기: ${next === '1' ? '기본(18px)' : next === '1.12' ? '크게' : '아주 크게'}`);
+      });
+
+      function applyScale(s) {
+        document.documentElement.setAttribute('data-font-scale', s);
+        document.getElementById('fontScaleLabel').textContent = labels[s] || 'A';
+      }
+
+      // Mobile Drawer
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('openDrawerBtn').addEventListener('click', () => drawer.classList.add('open'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => drawer.classList.remove('open'));
+      drawer.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+      // Modal Close
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('modalCloseAction').addEventListener('click', closeModal);
+      document.getElementById('detailModal').addEventListener('click', e => {
+        if (e.target.id === 'detailModal') closeModal();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      // Filter Bars
+      document.getElementById('courseFilterBar').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCourses(btn.dataset.filter);
+      });
+
+      document.getElementById('lectureFilterBar').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLectures(btn.dataset.subject);
+      });
+
+      document.getElementById('researchFilterBar').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderResearch(btn.dataset.category);
+      });
+
+      let currentResCat = 'all';
+      const searchInput = document.getElementById('resourceSearchInput');
+      searchInput.addEventListener('input', () => renderResources(searchInput.value, currentResCat));
+      document.getElementById('resourceFilterBar').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentResCat = btn.dataset.rescat;
+        renderResources(searchInput.value, currentResCat);
+      });
+
+      document.getElementById('quizSubjectBar').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderQuiz(btn.dataset.quiz);
+      });
+
+      document.getElementById('gradeQuizBtn').addEventListener('click', gradeQuiz);
+      document.getElementById('resetQuizBtn').addEventListener('click', () => renderQuiz(currentQuizSubject));
+      document.getElementById('retryQuizBtn').addEventListener('click', () => renderQuiz(currentQuizSubject));
+
+      // Copy Email
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const email = document.getElementById('profEmailText').textContent.trim();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(email).then(() => showToast(`이메일(${email})이 복사되었습니다.`));
+        } else {
+          showToast(`이메일: ${email}`);
+        }
+      });
+
+      // Contact Form Validation
+      document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('studentName').value.trim();
+        const msg = document.getElementById('inquiryMessage').value.trim();
+        const errName = document.getElementById('errName');
+        const errMsg = document.getElementById('errMessage');
+
+        errName.classList.toggle('show', name.length < 2);
+        errMsg.classList.toggle('show', msg.length < 5);
+
+        if (name.length >= 2 && msg.length >= 5) {
+          e.target.reset();
+          showToast('상담 신청이 접수되었습니다. 확인 후 회신드리겠습니다.');
+        }
+      });
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', () => {
+      initControls();
+      renderCourses('all');
+      renderLectures('경호학');
+      updateProgressUI();
+      renderResearch('all');
+      renderResources('', 'all');
+      renderQuiz('경호학');
+    });
+  </script>
+</body>
+</html>
